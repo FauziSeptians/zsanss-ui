@@ -1,4 +1,4 @@
-name: Test and Deploy Storybook
+name: Build and Deploy Docs Site
 
 on:
   push:

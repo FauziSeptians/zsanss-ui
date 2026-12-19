@@ -1,151 +1,231 @@
-import {
-  useReactTable,
-  getCoreRowModel,
-  flexRender,
-  ColumnDef,
-} from '@tanstack/react-table'
-import Pagination from '../Pagination/index'
-import clsx from 'clsx'
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import { Pagination } from "../Pagination";
+import { Spinner } from "../Spinner";
 
-/**
- * Props untuk komponen DataTable.
- * Menggunakan Generic TData untuk tipe data baris dan TValue untuk tipe data cell.
- */
-interface DataTableProps<TData extends object, TValue> {
-  /** Definisi kolom tabel menggunakan standard TanStack Table ColumnDef */
-  columns: ColumnDef<TData, TValue>[]
-  /** Array data yang akan ditampilkan dalam tabel */
-  data: TData[]
-  /** Total halaman yang tersedia (biasanya didapat dari meta data API) */
-  pageCount: number
-  /** Halaman yang sedang aktif saat ini (dimulai dari 1) */
-  currentPage: number
-  /** Fungsi callback yang dijalankan ketika user berpindah halaman */
-  onPageChange: (page: number) => void
-  /** Status loading untuk menampilkan overlay spinner di atas tabel */
-  loading?: boolean
-  /** Custom class untuk styling container utama */
-  className?: string
+/** Wrapper for composable native HTML tables with responsive horizontal scroll. */
+export const TableRoot = React.forwardRef<
+  HTMLTableElement,
+  React.TableHTMLAttributes<HTMLTableElement>
+>(({ className, ...props }, ref) => (
+  <div
+    data-slot="table-container"
+    className="relative w-full overflow-x-auto rounded-[var(--radius-lg)] border border-border"
+  >
+    <table
+      ref={ref}
+      data-slot="table"
+      className={cn("w-full caption-bottom text-sm", className)}
+      {...props}
+    />
+  </div>
+));
+TableRoot.displayName = "Table";
+
+export const TableHeader = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(({ className, ...props }, ref) => (
+  <thead
+    ref={ref}
+    data-slot="table-header"
+    className={cn("bg-muted/50 [&_tr]:border-b", className)}
+    {...props}
+  />
+));
+TableHeader.displayName = "TableHeader";
+
+export const TableBody = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(({ className, ...props }, ref) => (
+  <tbody
+    ref={ref}
+    data-slot="table-body"
+    className={cn("[&_tr:last-child]:border-0", className)}
+    {...props}
+  />
+));
+TableBody.displayName = "TableBody";
+
+export const TableRow = React.forwardRef<
+  HTMLTableRowElement,
+  React.HTMLAttributes<HTMLTableRowElement>
+>(({ className, ...props }, ref) => (
+  <tr
+    ref={ref}
+    data-slot="table-row"
+    className={cn(
+      "border-b border-border transition-colors hover:bg-muted/40",
+      className
+    )}
+    {...props}
+  />
+));
+TableRow.displayName = "TableRow";
+
+export const TableHead = React.forwardRef<
+  HTMLTableCellElement,
+  React.ThHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+  <th
+    ref={ref}
+    data-slot="table-head"
+    className={cn(
+      "h-10 px-4 text-left align-middle text-xs font-semibold text-muted-foreground whitespace-nowrap",
+      className
+    )}
+    {...props}
+  />
+));
+TableHead.displayName = "TableHead";
+
+export const TableCell = React.forwardRef<
+  HTMLTableCellElement,
+  React.TdHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+  <td
+    ref={ref}
+    data-slot="table-cell"
+    className={cn("px-4 py-3 align-middle text-foreground", className)}
+    {...props}
+  />
+));
+TableCell.displayName = "TableCell";
+
+/** Column definition for the zero-dependency {@link DataTable} component. */
+export interface Column<TData> {
+  /** Unique column identifier. */
+  key: string;
+  /** Header text or node rendered in `<th>`. */
+  header: React.ReactNode;
+  /** Property key on `TData` used when `cell` is not provided. */
+  accessorKey?: keyof TData;
+  /** Custom cell renderer for full control over output. */
+  cell?: (row: TData, rowIndex: number) => React.ReactNode;
+  /** Optional alignment or width classes for the column. */
+  className?: string;
+}
+
+/** Props for {@link DataTable}. */
+export interface DataTableProps<TData extends object> {
+  /** Typed array of column definitions. */
+  columns: Column<TData>[];
+  /** Row data array to display. */
+  data: TData[];
+  /** Optional key extractor for React list reconciliation. */
+  getRowKey?: (row: TData, index: number) => React.Key;
+  /** Shows a subtle loading overlay while fetching data. @default false */
+  loading?: boolean;
+  /** Message shown when `data` is empty. @default "No data available." */
+  emptyMessage?: React.ReactNode;
+  /** Optional current page (1-based) to render built-in {@link Pagination}. */
+  currentPage?: number;
+  /** Total number of pages for built-in {@link Pagination}. */
+  totalPages?: number;
+  /** Callback fired when the user changes page. */
+  onPageChange?: (page: number) => void;
+  /** Additional CSS class for the root container. */
+  className?: string;
 }
 
 /**
- * @component DataTable
- * Komponen tabel yang dibungkus (rewrapped) menggunakan TanStack Table v8.
- * Sudah terintegrasi dengan komponen Pagination custom dan mendukung server-side pagination.
- * * @example
+ * Lightweight, zero-dependency DataTable built without `@tanstack/react-table`.
+ *
+ * @example
  * ```tsx
- * const columns = [
- * { header: 'Nama', accessorKey: 'name' },
- * { header: 'Email', accessorKey: 'email' }
- * ];
- * * <DataTable
- * columns={columns}
- * data={users}
- * pageCount={5}
- * currentPage={1}
- * onPageChange={(page) => handleFetch(page)}
- * loading={isLoading}
+ * <DataTable
+ *   columns={[
+ *     { key: "name", header: "Project", accessorKey: "name" },
+ *     { key: "status", header: "Status", cell: (row) => <Badge>{row.status}</Badge> },
+ *   ]}
+ *   data={projects}
+ *   currentPage={page}
+ *   totalPages={5}
+ *   onPageChange={setPage}
  * />
  * ```
  */
-export function DataTable<TData extends object, TValue>({
+export function DataTable<TData extends object>({
   columns,
   data,
-  pageCount,
-  currentPage,
-  onPageChange,
+  getRowKey,
   loading = false,
+  emptyMessage = "No data available.",
+  currentPage,
+  totalPages,
+  onPageChange,
   className,
-}: DataTableProps<TData, TValue>) {
-  
-  /**
-   * Inisialisasi instance table dari TanStack.
-   * Menggunakan useMemo agar instance tidak dibuat ulang kecuali dependency berubah,
-   * demi menjaga performa rendering.
-   */
-  const table = useReactTable({
-    data,
-    columns,
-    pageCount,
-    manualPagination: true,
-    getCoreRowModel: getCoreRowModel(),
-    state: {
-      pagination: {
-        pageIndex: currentPage - 1, // Sinkronisasi 0-based index TanStack dengan 1-based UI
-        pageSize: 10, 
-      },
-    },
-  })
-
+}: DataTableProps<TData>) {
   return (
-    <div className={clsx("w-full space-y-4", className)}>
-      <div className="rounded-md border border-gray-200 bg-white overflow-hidden shadow-sm relative">
-        
-        {/* Loading Overlay */}
+    <div data-slot="data-table" className={cn("grid w-full gap-4", className)}>
+      <div className="relative">
         {loading && (
-          <div className="absolute inset-0 z-10 bg-white/60 flex items-center justify-center backdrop-blur-[1px] transition-all">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-teal-500 border-t-transparent" />
+          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[var(--radius-lg)] bg-background/60 backdrop-blur-[1px]">
+            <Spinner size="lg" />
           </div>
         )}
-
-        <table className="w-full text-sm text-left">
-          <thead className="bg-gray-50 text-gray-700 uppercase text-xs font-semibold">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="border-b border-gray-200">
-                {headerGroup.headers.map((header) => (
-                  <th key={header.id} className="px-6 py-4">
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
-                <tr key={row.id} className="hover:bg-gray-50 transition-colors">
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="px-6 py-4 text-gray-600">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))
+        <TableRoot>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              {columns.map((col) => (
+                <TableHead key={col.key} className={col.className}>
+                  {col.header}
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.length === 0 ? (
+              <TableRow className="hover:bg-transparent">
+                <TableCell
+                  colSpan={columns.length}
+                  className="py-10 text-center text-muted-foreground"
+                >
+                  {emptyMessage}
+                </TableCell>
+              </TableRow>
             ) : (
-              <tr>
-                <td colSpan={columns.length} className="h-32 text-center text-gray-500">
-                  {loading ? 'Sedang mengambil data...' : 'Tidak ada data ditemukan.'}
-                </td>
-              </tr>
+              data.map((row, rowIndex) => (
+                <TableRow
+                  key={getRowKey ? getRowKey(row, rowIndex) : rowIndex}
+                >
+                  {columns.map((col) => (
+                    <TableCell key={col.key} className={col.className}>
+                      {col.cell
+                        ? col.cell(row, rowIndex)
+                        : col.accessorKey
+                          ? String(row[col.accessorKey] ?? "")
+                          : null}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
             )}
-          </tbody>
-        </table>
+          </TableBody>
+        </TableRoot>
       </div>
 
-      {/* Footer Section: Info halaman & Pagination Control */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
-        <p className="text-sm text-gray-500 font-medium order-2 sm:order-1">
-          Menampilkan halaman <span className="text-gray-900">{currentPage}</span> dari <span className="text-gray-900">{pageCount}</span>
-        </p>
-        <div className="order-1 sm:order-2">
-          <Pagination 
-            currentPage={currentPage} 
-            totalPages={pageCount} 
-            onChange={onPageChange}
-          >
-            <Pagination.Prev />
-            <Pagination.Pages />
-            <Pagination.Next />
-          </Pagination>
-        </div>
-      </div>
+      {currentPage !== undefined &&
+        totalPages !== undefined &&
+        onPageChange !== undefined && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={onPageChange}
+          />
+        )}
     </div>
-  )
+  );
 }
 
-export default DataTable
+/** Compound native Table component. */
+export const Table = Object.assign(TableRoot, {
+  Header: TableHeader,
+  Body: TableBody,
+  Row: TableRow,
+  Head: TableHead,
+  Cell: TableCell,
+});
+
+export default DataTable;

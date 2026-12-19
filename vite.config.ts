@@ -1,26 +1,39 @@
-/// <reference types="vitest/config" />
-import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { defineConfig } from "vite";
-import dts from "vite-plugin-dts";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
-import tailwindcss from '@tailwindcss/vite';
-import { fileURLToPath } from 'node:url';
-import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
-const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+import dts from "vite-plugin-dts";
 
-// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [tailwindcss(), react(), tsconfigPaths(), dts({
-    tsconfigPath: "./tsconfig.app.json",
-    include: ["lib"],
-    insertTypesEntry: true
-  })],
+  plugins: [
+    tailwindcss(),
+    react(),
+    tsconfigPaths(),
+    dts({
+      tsconfigPath: "./tsconfig.app.json",
+      include: ["lib"],
+      exclude: [
+        "**/*.test.*",
+        "**/*.stories.*",
+        "lib/components/Card/Description.tsx",
+        "lib/components/Dropdown/**",
+        "lib/components/Layout/**",
+        "lib/components/Form/**",
+        "lib/components/Modal/**",
+        "lib/components/Select/select.tsx",
+        "lib/components/Pagination/pagination.tsx",
+      ],
+      insertTypesEntry: true,
+    }),
+  ],
   resolve: {
-    alias: [{
-      find: "@",
-      replacement: path.resolve(__dirname, "lib")
-    }]
+    alias: [
+      {
+        find: "@",
+        replacement: path.resolve(__dirname, "lib"),
+      },
+    ],
   },
   build: {
     copyPublicDir: false,
@@ -28,30 +41,17 @@ export default defineConfig({
       name: "zsanss-ui",
       fileName: "zsanss-ui",
       entry: path.resolve(__dirname, "./lib/main.ts"),
-      formats: ["es", "umd"]
-    }
-  },
-  test: {
-    projects: [{
-      extends: true,
-      plugins: [
-      // The plugin will run tests for the stories defined in your Storybook config
-      // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-      storybookTest({
-        configDir: path.join(dirname, '.storybook')
-      })],
-      test: {
-        name: 'storybook',
-        browser: {
-          enabled: true,
-          headless: true,
-          provider: 'playwright',
-          instances: [{
-            browser: 'chromium'
-          }]
+      formats: ["es", "umd"],
+    },
+    rollupOptions: {
+      external: ["react", "react-dom", "react/jsx-runtime"],
+      output: {
+        globals: {
+          react: "React",
+          "react-dom": "ReactDOM",
+          "react/jsx-runtime": "jsxRuntime",
         },
-        setupFiles: ['.storybook/vitest.setup.ts']
-      }
-    }]
-  }
+      },
+    },
+  },
 });

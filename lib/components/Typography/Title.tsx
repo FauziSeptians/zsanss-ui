@@ -1,60 +1,43 @@
-import { TextTypes } from "@/types/main";
-import classNames from "@/utils/classNames";
-import { STATUS, getTypeClass } from "@/constants/typograpgy";
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import { variants, type VariantProps } from "@/utils/variants";
 
-enum SIZE_CLASSES {
-  SMALL = "small",
-  MEDIUM = "medium",
-  LARGE = "large",
+export const titleVariants = variants({
+  base: "font-semibold tracking-tight text-foreground",
+  variants: {
+    level: {
+      1: "text-4xl font-bold leading-tight lg:text-5xl",
+      2: "text-3xl leading-tight",
+      3: "text-2xl leading-snug",
+      4: "text-xl leading-snug",
+      5: "text-lg leading-normal",
+      6: "text-base leading-normal",
+    },
+  },
+  defaultVariants: {
+    level: 2,
+  },
+});
+
+export interface TitleProps
+  extends React.HTMLAttributes<HTMLHeadingElement>,
+    VariantProps<typeof titleVariants> {
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
-const getSize: Record<SIZE_CLASSES, string> = {
-  [SIZE_CLASSES.SMALL]: "text-lg",
-  [SIZE_CLASSES.MEDIUM]: "text-2xl",
-  [SIZE_CLASSES.LARGE]: "text-4xl",
-};
+export const Title = React.forwardRef<HTMLHeadingElement, TitleProps>(
+  ({ className, level = 2, ...props }, ref) => {
+    const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+    return (
+      <Tag
+        ref={ref}
+        data-slot="title"
+        className={cn(titleVariants({ level }), className)}
+        {...props}
+      />
+    );
+  }
+);
+Title.displayName = "Title";
 
-/**
- * `Title` is a styled heading component that renders an `<h1>` element
- * with customizable typography styles such as bold, italic, underline, and type variants.
- * It also supports responsive sizing via the `size` prop.
- *
- * @component
- * @example
- * ```tsx
- * <Title size="large" bold type="primary">
- *   Welcome to ZSANSS-UI
- * </Title>
- * ```
- *
- * @param props - Props extending `TextTypes` with optional `size`.
- * @param props.size - Controls the font size. Options: `"small"`, `"medium"`, `"large"`. Default is `"medium"`.
- * @param props.bold - Applies bold font weight if true.
- * @param props.italic - Applies italic style if true.
- * @param props.underline - Applies underline style if true.
- * @param props.type - Applies predefined text color variant (e.g., `"primary"`, `"danger"`).
- * @param props.className - Additional Tailwind CSS classes.
- * @param props.children - Content to be rendered inside the heading.
- *
- * @returns A styled `<h1>` element.
- */
-export default function Title(
-  props: TextTypes & { size?: "small" | "medium" | "large" }
-) {
-  const size = props.size || "medium";
-
-  const classes = classNames(
-    props?.bold && STATUS.BOLD,
-    props?.italic && STATUS.ITALIC,
-    props?.underline && STATUS.UNDERLINE,
-    getTypeClass(props?.type),
-    getSize[size],
-    "!font-semibold",
-    "tracking-wider",
-    "leading-relaxed",
-    "antialiased",
-    props?.className
-  );
-
-  return <h1 className={classes}>{props?.children}</h1>;
-}
+export default Title;

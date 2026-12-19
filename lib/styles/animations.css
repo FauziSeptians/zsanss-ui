@@ -1,0 +1,118 @@
+/**
+ * zsanss-ui v2.0 — Pure CSS Animations & Micro-Interactions
+ * Zero-dependency keyframes with automatic `prefers-reduced-motion` support.
+ */
+
+@keyframes zs-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zs-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zs-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zs-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zs-slide-in-from-top {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes zs-slide-in-from-bottom {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes zs-slide-in-from-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes zs-slide-in-from-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.zs-animate-fade-in {
+  animation: zs-fade-in 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.zs-animate-zoom-in {
+  animation: zs-zoom-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.zs-animate-pop-in {
+  transform-origin: top center;
+  animation: zs-pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.zs-animate-toast-in {
+  animation: zs-toast-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.zs-animate-slide-top {
+  animation: zs-slide-in-from-top 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.zs-animate-slide-bottom {
+  animation: zs-slide-in-from-bottom 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.zs-animate-slide-left {
+  animation: zs-slide-in-from-left 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.zs-animate-slide-right {
+  animation: zs-slide-in-from-right 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tactile micro-press utility for interactive triggers */
+.zs-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.zs-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zs-animate-fade-in,
+  .zs-animate-zoom-in,
+  .zs-animate-pop-in,
+  .zs-animate-toast-in,
+  .zs-animate-slide-top,
+  .zs-animate-slide-bottom,
+  .zs-animate-slide-left,
+  .zs-animate-slide-right,
+  .zs-press {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

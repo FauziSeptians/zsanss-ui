@@ -1,15 +1,19 @@
 {
   "name": "zsanss-ui",
-  "version": "1.1.3",
-  "description": "Modern, accessible, and fully customizable React UI component library built with Tailwind CSS. Production-ready components with TypeScript support.",
+  "version": "2.0.0",
+  "description": "Zero-dependency, accessible, shadcn-inspired React UI component library built with native HTML, CSS, ARIA, and Tailwind CSS v4.",
   "author": {
     "name": "Fauzi Septians",
     "url": "https://github.com/FauziSeptians"
   },
   "license": "MIT",
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
     "dist",
+    "lib/styles",
     "README.md",
     "LICENSE"
   ],
@@ -21,13 +25,17 @@
       "types": "./dist/main.d.ts",
       "import": "./dist/zsanss-ui.js",
       "require": "./dist/zsanss-ui.umd.cjs"
-    }
+    },
+    "./tokens.css": "./lib/styles/tokens.css",
+    "./animations.css": "./lib/styles/animations.css"
   },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "auto-changelog": "git fetch --prune && npx auto-changelog --template templates/changelog-template.hbs"
@@ -37,26 +45,9 @@
     "unreleased": true,
     "commitLimit": false
   },
-  "dependencies": {
-    "@headlessui/react": "^2.2.9",
-    "@hookform/resolvers": "^5.2.2",
-    "@tailwindcss/vite": "^4.1.14",
-    "@tanstack/react-table": "^8.21.3",
-    "framer-motion": "^12.36.0",
-    "lucide-react": "^0.544.0",
-    "marked": "^5.1.2",
-    "react": ">=18.0.0",
-    "react-dom": ">=18.0.0",
-    "react-hook-form": "^7.71.2",
-    "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1",
-    "tailwindcss": ">=4.0.0",
-    "vaul": "^1.1.2",
-    "vite-plugin-dts": "^4.5.4",
-    "vite-tsconfig-paths": "^5.1.4",
-    "zod": "^4.3.6"
-  },
+  "dependencies": {},
   "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
     "@chromatic-com/storybook": "^4.1.1",
     "@eslint/js": "^9.36.0",
     "@storybook/addon-a11y": "^9.1.10",
@@ -80,6 +71,8 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.45.0",
     "vite": "^7.1.7",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.4"
   },
   "peerDependencies": {

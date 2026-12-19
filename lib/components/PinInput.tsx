@@ -1,198 +1,140 @@
-import classNames from "lib/utils/classNames";
-import { useEffect, useRef, useState } from "react";
+import * as React from "react";
+import { cn } from "@/utils/cn";
+import { useControllable } from "@/primitives";
 
-export const SizeMapper: Record<"sm" | "md" | "lg", string> = {
-  sm: "ui-h-3 ui-w-3",
-  md: "ui-h-4 ui-w-4",
-  lg: "ui-h-6 ui-w-6",
-};
-
-export interface PinInputProps {
-  onChange?: (value: string) => void;
+/** Props for {@link PinInput}. */
+export interface PinInputProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  /** Number of PIN/OTP digits. @default 6 */
   length?: number;
-  className?: string;
-  showNumeric?: boolean;
-  size?: "sm" | "md" | "lg";
-  id?: string;
+  /** Controlled PIN string value. */
   value?: string;
-  readonly?: boolean;
+  /** Initial PIN value when uncontrolled. @default "" */
+  defaultValue?: string;
+  /** Fired whenever the PIN value changes. */
+  onChange?: (value: string) => void;
+  /** Fired when all digits have been entered. */
+  onComplete?: (value: string) => void;
+  /** Masks entered digits like a password input. @default false */
+  masked?: boolean;
+  /** Disables all digit inputs. @default false */
+  disabled?: boolean;
+  /** Marks the group invalid for styling/accessibility. */
+  invalid?: boolean;
 }
 
-export default function PinInput({
-  onChange = () => {},
-  length = 6,
-  showNumeric = false,
-  className = "",
-  size = "sm",
-  id = "pin-input",
-  value,
-  readonly = false,
-}: Readonly<PinInputProps>) {
-  const [pinValues, setPinValues] = useState<string[]>(Array(length).fill(""));
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const hiddenInputRef = useRef<HTMLInputElement>(null);
+/**
+ * Native accessible PIN / OTP input using semantic design tokens.
+ * Supports paste, Backspace navigation, and ArrowLeft/ArrowRight movement.
+ *
+ * @example
+ * ```tsx
+ * <PinInput length={6} onComplete={(code) => verifyOtp(code)} />
+ * ```
+ */
+export const PinInput = React.forwardRef<HTMLDivElement, PinInputProps>(
+  (
+    {
+      className,
+      length = 6,
+      value: valueProp,
+      defaultValue = "",
+      onChange,
+      onComplete,
+      masked = false,
+      disabled = false,
+      invalid = false,
+      ...props
+    },
+    ref
+  ) => {
+    const [value, setValue] = useControllable({
+      value: valueProp,
+      defaultValue,
+      onChange,
+    });
+    const inputRefs = React.useRef<(HTMLInputElement | null)[]>([]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (readonly) return;
-    const inputValue = e.target.value.replace(/\D/g, "");
+    const digits = Array.from({ length }, (_, i) => value[i] ?? "");
 
-    if (inputValue.length === 1) {
-      const newPinValues = [...pinValues];
-      newPinValues[activeIndex] = inputValue;
-      setPinValues(newPinValues);
-      onChange(newPinValues.join(""));
-      if (activeIndex < length - 1) {
-        setActiveIndex(activeIndex + 1);
-      }
-    } else if (inputValue.length > 1) {
-      const digits = inputValue.slice(0, length).split("");
-      const newPinValues = Array(length).fill("");
-      for (let i = 0; i < digits.length; i++) {
-        newPinValues[i] = digits[i];
-      }
-      setPinValues(newPinValues);
-      onChange(newPinValues.join(""));
-      setActiveIndex(Math.min(digits.length, length - 1));
-    }
-  };
-
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (readonly) return;
-    if (e.key === "Backspace") {
-      const newPinValues = [...pinValues];
-      if (pinValues[activeIndex] !== "") {
-        newPinValues[activeIndex] = "";
-      } else if (activeIndex > 0) {
-        newPinValues[activeIndex - 1] = "";
-        setActiveIndex(activeIndex - 1);
-      }
-      setPinValues(newPinValues);
-      onChange(newPinValues.join(""));
-    }
-  };
-
-  const handleContainerClick = () => {
-    if (!readonly && hiddenInputRef.current) {
-      hiddenInputRef.current.focus();
-      const emptyIndex = pinValues.findIndex((val) => val === "");
-      setActiveIndex(emptyIndex !== -1 ? emptyIndex : length - 1);
-    }
-  };
-
-  useEffect(() => {
-    if (!value) {
-      setActiveIndex(0);
-      setPinValues(Array(length).fill(""));
-    } else {
-      const splittedValue = value.split("").slice(0, length);
-      const paddedValue = [
-        ...splittedValue,
-        ...Array(length - splittedValue.length).fill(""),
-      ];
-      setPinValues(paddedValue);
-      const emptyIndex = paddedValue.findIndex((val) => val === "");
-      setActiveIndex(emptyIndex !== -1 ? emptyIndex : length - 1);
-    }
-  }, [value, length]);
-
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!readonly && hiddenInputRef.current) {
-      hiddenInputRef.current.focus();
-    }
-  }, [readonly]);
-
-  useEffect(() => {
-    if (readonly) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      const container = containerRef.current;
-      const input = hiddenInputRef.current;
-      if (!container || !input) return;
-
-      const clickedOutside = !container.contains(event.target as Node);
-      if (!clickedOutside) return;
-
-      const target = event.target as HTMLElement;
-      const tag = target?.tagName?.toLowerCase();
-      const isOtherTextInput =
-        tag === "input" ||
-        tag === "textarea" ||
-        target?.isContentEditable;
-
-      if (!isOtherTextInput) {
-        setTimeout(() => {
-          input.focus();
-        }, 0);
+    const updateDigits = (nextDigits: string[]) => {
+      const next = nextDigits.join("").slice(0, length);
+      setValue(next);
+      if (next.length === length && !nextDigits.includes("")) {
+        onComplete?.(next);
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [readonly]);
+    const handleChange = (index: number, raw: string) => {
+      const clean = raw.replace(/\D/g, "");
+      if (!clean) {
+        const next = [...digits];
+        next[index] = "";
+        updateDigits(next);
+        return;
+      }
 
-  return (
-    <div
-      className={classNames(className, "ui-w-full ui-max-w-md")}
-      ref={containerRef}
-      onClick={handleContainerClick}
-    >
-      <input
-        className="ui-absolute ui-left-[-9999px] ui-w-[1px] ui-h-[1px] ui-opacity-0 ui-pointer-events-none"
-        ref={hiddenInputRef}
-        type="tel"
-        inputMode="numeric"
-        pattern="[0-9]*"
-        maxLength={length}
-        value=""
-        onChange={handleInputChange}
-        onKeyDown={handleInputKeyDown}
-        disabled={readonly}
-        autoComplete="one-time-code"
-        tabIndex={0}
-      />
+      const next = [...digits];
+      const chars = clean.slice(0, length - index).split("");
+      chars.forEach((ch, offset) => {
+        next[index + offset] = ch;
+      });
+      updateDigits(next);
+
+      const nextFocus = Math.min(index + chars.length, length - 1);
+      inputRefs.current[nextFocus]?.focus();
+    };
+
+    const handleKeyDown = (
+      index: number,
+      event: React.KeyboardEvent<HTMLInputElement>
+    ) => {
+      if (event.key === "Backspace" && !digits[index] && index > 0) {
+        inputRefs.current[index - 1]?.focus();
+      } else if (event.key === "ArrowLeft" && index > 0) {
+        inputRefs.current[index - 1]?.focus();
+      } else if (event.key === "ArrowRight" && index < length - 1) {
+        inputRefs.current[index + 1]?.focus();
+      }
+    };
+
+    return (
       <div
-        className="ui-flex ui-items-center ui-justify-center ui-space-x-4"
+        ref={ref}
         role="group"
         aria-label="Enter PIN code"
+        data-slot="pin-input"
+        className={cn("inline-flex items-center gap-2", className)}
+        {...props}
       >
-        {pinValues.map((value, index) => {
-          if (value && showNumeric)
-            return (
-              <div
-                id={`${id}-${index}`}
-                data-testid={`${id}-${index}`}
-                key={`${value}-${index}`}
-                className={classNames(
-                  SizeMapper[size],
-                  "ui-flex ui-items-center ui-justify-center ui-text-center ui-text-lg ui-font-semibold ui-cursor-pointer",
-                )}
-                onClick={handleContainerClick}
-              >
-                {value}
-              </div>
-            );
-          return (
-            <button
-              key={`${value}-${index}`}
-              className={classNames(
-                value ? "ui-bg-secondary" : "ui-bg-gray-200",
-                activeIndex === index ? "ui-ring-2 ui-ring-primary-200" : "",
-                SizeMapper[size],
-                "ui-cursor-pointer ui-rounded-full ui-transition-all ui-duration-200 hover:ui-bg-gray-300 focus:ui-outline-none focus:ui-ring-2 focus:ui-ring-primary-500",
-              )}
-              id={`${id}-${index}`}
-              data-testid={`${id}-${index}`}
-              onClick={handleContainerClick}
-              aria-label={`PIN digit ${index + 1}${
-                value ? `: ${value}` : ": empty"
-              }`}
-              type="button"
-            />
-          );
-        })}
+        {digits.map((digit, index) => (
+          <input
+            key={index}
+            ref={(el) => {
+              inputRefs.current[index] = el;
+            }}
+            type={masked ? "password" : "text"}
+            inputMode="numeric"
+            autoComplete={index === 0 ? "one-time-code" : "off"}
+            maxLength={length}
+            value={digit}
+            disabled={disabled}
+            aria-label={`PIN digit ${index + 1}`}
+            aria-invalid={invalid || undefined}
+            onChange={(e) => handleChange(index, e.target.value)}
+            onKeyDown={(e) => handleKeyDown(index, e)}
+            className={cn(
+              "h-11 w-10 rounded-[var(--radius-md)] border border-input bg-transparent text-center text-base font-semibold text-foreground shadow-xs outline-none transition-[border-color,box-shadow]",
+              "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25",
+              "disabled:cursor-not-allowed disabled:opacity-50",
+              "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/25"
+            )}
+          />
+        ))}
       </div>
-    </div>
-  );
-}
+    );
+  }
+);
+PinInput.displayName = "PinInput";
+
+export default PinInput;

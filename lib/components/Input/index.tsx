@@ -1,90 +1,35 @@
-import { VARIANT } from "@/constants/input";
-import { InputTypes } from "@/types/input";
-import classNames from "@/utils/classNames";
-import { useId, useState, useEffect } from "react";
-import Typography from "../Typography";
+import * as React from "react";
+import { cn } from "@/utils/cn";
 
-export default function InputWrapper({
-  type,
-  className,
-  inputVariant = VARIANT.FLAT,
-  inputRadius = "md",
-  placeHolder,
-  label,
-  value,
-  error,
-  onChange,
-  readOnly,
-  ...props
-}: InputTypes) {
-  const inputId = useId();
-
-  const [errorWording, setErrorWording] = useState({
-    isError: Boolean(error),
-    message: error || "",
-  });
-
-  useEffect(() => {
-    setErrorWording({
-      isError: Boolean(error),
-      message: error || "",
-    });
-  }, [error]);
-
-  function handleInputChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setErrorWording((prev) => ({
-      ...prev,
-      isError: false,
-    }));
-    onChange?.(e);
-  }
-
-  function renderInput() {
-    const baseClass = classNames(
-      !readOnly ? "focus:border-primary" : "cursor-not-allowed",
-      `rounded-${inputRadius}`,
-      "w-full outline-none",
-      className
-    );
-
-    const variantClass = {
-      [VARIANT.FLAT]: "bg-neutral-200 py-2 px-4",
-      [VARIANT.BORDERED]: "border border-neutral-200 py-2 px-4",
-      [VARIANT.UNDERLINED]: "border-b-[1px] border-neutral-200 py-1",
-    }[inputVariant];
-
-    return (
-      <div className="w-full">
-        {label && (
-          <label
-            htmlFor={inputId}
-            className="block mb-1 text-sm font-medium text-neutral-700"
-          >
-            <Typography.Text>{label}</Typography.Text>
-          </label>
-        )}
-        <input
-          id={inputId}
-          className={`${baseClass} ${variantClass}`}
-          type={type}
-          placeholder={placeHolder}
-          onChange={handleInputChange}
-          value={value}
-          readOnly={readOnly}
-          {...props}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex flex-col gap-1 w-full">
-      {renderInput()}
-      {errorWording.isError && (
-        <Typography.Text className="text-red-400">
-          {errorWording.message}
-        </Typography.Text>
-      )}
-    </div>
-  );
+export interface InputProps
+  extends React.InputHTMLAttributes<HTMLInputElement> {
+  /** Optional invalid visual state paired with `aria-invalid`. */
+  invalid?: boolean;
 }
+
+/**
+ * Native, shadcn-inspired text input component.
+ */
+export const Input = React.forwardRef<HTMLInputElement, InputProps>(
+  ({ className, type = "text", invalid, ...props }, ref) => (
+    <input
+      ref={ref}
+      type={type}
+      data-slot="input"
+      aria-invalid={invalid || props["aria-invalid"] || undefined}
+      className={cn(
+        "flex h-9 w-full min-w-0 rounded-[var(--radius-md)] border border-input bg-transparent px-3 py-1 text-sm text-foreground shadow-xs transition-[color,box-shadow,border-color] outline-none",
+        "placeholder:text-muted-foreground",
+        "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
+        "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25",
+        "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/25",
+        className
+      )}
+      {...props}
+    />
+  )
+);
+Input.displayName = "Input";
+
+export default Input;

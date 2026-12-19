@@ -1,0 +1,20 @@
+# zsanss-ui v2.0
+
+A **zero-dependency**, accessible, **shadcn-inspired** React UI component library built with **100% native React, HTML, CSS, ARIA, and Tailwind CSS v4**.
+
+## Why zsanss-ui v2.0?
+
+- **0 Runtime UI Dependencies** — No `@headlessui/react`, `vaul`, `framer-motion`, `@tanstack/react-table`, or `clsx`.
+- **~22.6 kB gzip** total ESM bundle for **54 components, molecules, primitives & utils** (down ~87.9% from v1).
+- **White-Label Ready** — Override CSS variables (`--primary`, `--radius`, `--font-sans`) per client project in seconds.
+- **Full TypeScript + TSDoc** — Strict types, generics, `React.forwardRef`, and `data-slot` attributes on every element.
+- **Pure CSS Animations** — Smooth micro-interactions respecting `prefers-reduced-motion`.
+
+## Architecture (Atomic Design)
+
+| Layer | Examples | Purpose |
+|---|---|---|
+| **Primitives & Utils** | `cn`, `variants`, `Portal`, `useFocusTrap`, `useControllable` | Headless native building blocks |
+| **Atoms** | `Button`, `Input`, `Badge`, `Avatar`, `Label`, `Slider`, `Tag` | Core single-purpose UI elements |
+| **Overlays & Data** | `Dialog`, `Drawer`, `Select`, `DropdownMenu`, `Tabs`, `DataTable`, `Calendar` | Interactive accessible widgets |
+| **Molecules** | `FormField`, `SearchBar`, `UserProfile`, `ConfirmDialog`, `PricingCard` | Composed freelance patterns |

@@ -25,12 +25,22 @@ export const textVariants = variants({
   },
 });
 
+/** Props for {@link Text}. */
 export interface TextProps
   extends React.HTMLAttributes<HTMLParagraphElement>,
     VariantProps<typeof textVariants> {
+  /** Underlying HTML element tag. @default "p" */
   as?: "p" | "span" | "div" | "small";
 }
 
+/**
+ * Semantic body & helper text component with tone and size variants.
+ *
+ * @example
+ * ```tsx
+ * <Typography.Text variant="muted" size="sm">Helper description</Typography.Text>
+ * ```
+ */
 export const Text = React.forwardRef<HTMLElement, TextProps>(
   ({ className, variant, size, as: Tag = "p", ...props }, ref) => (
     <Tag

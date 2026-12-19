@@ -1,0 +1,22 @@
+# Primitives & Utilities
+
+Internal zero-dependency hooks and helpers exported for building your own custom components.
+
+## Utilities
+
+### `cn(...inputs)`
+Lightweight replacement for `clsx` supporting strings, arrays, and conditional objects.
+
+### `variants(config)`
+Zero-dependency replacement for `class-variance-authority` with `base`, `variants`, `defaultVariants`, `compoundVariants`, and `VariantProps<typeof fn>`.
+
+## Native Hooks & Portal
+
+| Export | Purpose |
+|---|---|
+| `Portal` | SSR-safe `createPortal` wrapper |
+| `useControllable` | Unified controlled (`value`) and uncontrolled (`defaultValue`) state |
+| `useClickOutside` | Fires callback on outside pointer down |
+| `useEscapeKey` | Fires callback on `Escape` key press |
+| `useFocusTrap` | Traps `Tab` focus inside dialogs/drawers and restores focus on close |
+| `useScrollLock` | Locks `document.body.style.overflow` while overlays are open |

@@ -1,0 +1,69 @@
+# Molecules
+
+Reusable compositions built directly from `zsanss-ui` atoms to accelerate freelance app development.
+
+## FormField
+
+```tsx
+import { FormField, Input } from "zsanss-ui";
+
+<FormField label="Email" htmlFor="email" required error={errors.email}>
+  <Input id="email" invalid={Boolean(errors.email)} />
+</FormField>
+```
+
+## SearchBar
+
+Minimalist pill search input with inline search icon, optional `shortcut`, and animated clear button.
+
+```tsx
+import { SearchBar } from "zsanss-ui";
+
+<SearchBar value={q} onChange={setQ} shortcut="⌘K" placeholder="Search..." />
+```
+
+## UserProfile
+
+Combines `Avatar` (with automatic smart initials) + name + subtitle.
+
+```tsx
+import { UserProfile } from "zsanss-ui";
+
+<UserProfile name="Fauzi Septians" subtitle="Admin" />
+```
+
+## ConfirmDialog & FilterToolbar
+
+```tsx
+import { ConfirmDialog, FilterToolbar, SearchBar, Button } from "zsanss-ui";
+
+<FilterToolbar
+  left={<SearchBar value={q} onChange={setQ} className="max-w-xs" />}
+  right={<Button>+ New Project</Button>}
+/>
+
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Delete project?"
+  destructive
+  confirmLabel="Delete"
+  onConfirm={handleDelete}
+/>
+```
+
+## PricingCard
+
+```tsx
+import { PricingCard } from "zsanss-ui";
+
+<PricingCard
+  title="Pro"
+  price="Rp 15jt"
+  period="/project"
+  badge="Popular"
+  highlighted
+  features={["Full dashboard", "Dark mode", "30-day support"]}
+  onSelectPlan={() => {}}
+/>
+```

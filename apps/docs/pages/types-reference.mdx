@@ -1,0 +1,70 @@
+# TypeScript Types & Generics
+
+Every component, hook, and utility in `zsanss-ui` exports strict TypeScript types with TSDoc comments so your IDE provides complete IntelliSense.
+
+## Shared Common Types
+
+```ts
+import type {
+  Size,
+  ExtendedSize,
+  Radius,
+  StatusTone,
+  OptionItem,
+} from "zsanss-ui";
+```
+
+| Type | Definition | Used By |
+|---|---|---|
+| `Size` | `"sm" \| "md" \| "lg"` | `Button`, `Avatar`, `Spinner` |
+| `ExtendedSize` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `Spinner` |
+| `Radius` | `"sm" \| "md" \| "lg" \| "full"` | `Button` |
+| `StatusTone` | `"default" \| "success" \| "warning" \| "destructive"` | `Badge`, `Alert` |
+| `OptionItem<T>` | `{ value: T; label: string; disabled?: boolean }` | `Select`, `MultiSelect`, `DropdownMenu` |
+
+## Generic Data Types
+
+### `Column<TData>` & `DataTableProps<TData>`
+
+```tsx
+import { DataTable, type Column } from "zsanss-ui";
+
+interface Project {
+  id: number;
+  name: string;
+  status: "Paid" | "Pending";
+}
+
+const columns: Column<Project>[] = [
+  { key: "name", header: "Project", accessorKey: "name" },
+  {
+    key: "status",
+    header: "Status",
+    cell: (row) => <span>{row.status}</span>,
+  },
+];
+```
+
+### `DateRange`
+
+```ts
+import type { DateRange } from "zsanss-ui";
+// { start: string | null; end: string | null }
+```
+
+### `ToastItem` & `ToastVariant`
+
+```ts
+import type { ToastItem, ToastVariant } from "zsanss-ui";
+// ToastVariant = "success" | "error" | "warning" | "info"
+```
+
+### `VariantProps<T>`
+
+Extract typed variant props from any `variants()` helper:
+
+```ts
+import { buttonVariants, type VariantProps } from "zsanss-ui";
+
+type MyButtonVariants = VariantProps<typeof buttonVariants>;
+```

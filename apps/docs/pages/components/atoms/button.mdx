@@ -1,0 +1,26 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Button
+
+Accessible native button with variants, sizes, radius, and loading spinner.
+
+<ComponentPreview preview={<LiveDemo name="Button" />}>
+```tsx copy
+import { Button } from "zsanss-ui";
+
+<Button variant="default" size="md">Save</Button>
+<Button variant="outline">Cancel</Button>
+<Button variant="destructive" loading>Deleting...</Button>
+```
+</ComponentPreview>
+
+## API Reference (`ButtonProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` | Visual style preset |
+| `size` | `"sm" \| "md" \| "lg" \| "icon"` | `"md"` | Button dimensions |
+| `radius` | `"sm" \| "md" \| "lg" \| "full"` | `"md"` | Border radius preset |
+| `loading` | `boolean` | `false` | Shows inline SVG Spinner & sets `aria-busy` |
+| `disabled` | `boolean` | `false` | Standard HTML disabled state |

@@ -1,0 +1,22 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Stepper
+
+Multi-step progress indicator.
+
+<ComponentPreview preview={<LiveDemo name="Stepper" />}>
+```tsx copy
+import { Stepper } from "zsanss-ui";
+
+<Stepper currentStep={1} steps={steps} />
+```
+</ComponentPreview>
+
+## API Reference (`StepperProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `steps` | `StepItem[]` | — | Ordered `{ id, label, description? }` items |
+| `currentStep` | `number` | — | Zero-based active step index |
+| `onStepClick` | `(index: number) => void` | — | Optional click handler |

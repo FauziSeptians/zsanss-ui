@@ -1,0 +1,31 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# DashboardShell
+
+Responsive admin dashboard shell composed from `Drawer`, `Button`, `Separator`, `UserProfile`, and `Typography`.
+
+<ComponentPreview preview={<LiveDemo name="DashboardShell" />}>
+```tsx copy
+import { DashboardShell } from "zsanss-ui";
+
+<DashboardShell
+  brand="Zsanss Admin"
+  title="Overview"
+  navItems={[{ id: "1", label: "Overview", active: true }]}
+  user={{ name: "Fauzi Septians", subtitle: "Admin" }}
+>
+  <StatCard label="Revenue" value="Rp 42,5jt" />
+</DashboardShell>
+```
+</ComponentPreview>
+
+## API Reference (`DashboardShellProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `brand` | `ReactNode` | — | Brand title/logo in sidebar |
+| `navItems` | `DashboardNavItem[]` | — | Sidebar & mobile drawer links |
+| `user` | `UserProfileProps` | — | Optional bottom user profile |
+| `headerActions` | `ReactNode` | — | Right-aligned topbar actions |
+| `title` | `ReactNode` | — | Topbar heading |

@@ -1,0 +1,24 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# PinInput
+
+Accessible multi-digit OTP / PIN input.
+
+<ComponentPreview preview={<LiveDemo name="PinInput" />}>
+```tsx copy
+import { PinInput } from "zsanss-ui";
+
+<PinInput length={6} onComplete={(code) => console.log(code)} />
+```
+</ComponentPreview>
+
+## API Reference (`PinInputProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `length` | `number` | `6` | Number of digit boxes |
+| `value` | `string` | — | Controlled PIN string |
+| `masked` | `boolean` | `false` | Masks entered digits |
+| `onChange` | `(value: string) => void` | — | Fired on input change |
+| `onComplete` | `(value: string) => void` | — | Fired when all digits filled |

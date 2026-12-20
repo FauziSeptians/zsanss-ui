@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Kbd
+
+Keyboard shortcut badge.
+
+<ComponentPreview preview={<LiveDemo name="Kbd" />}>
+```tsx copy
+import { Kbd } from "zsanss-ui";
+
+<Kbd>Ctrl + K</Kbd>
+```
+</ComponentPreview>
+
+## API Reference (`HTMLAttributes<HTMLElement>`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `children` | `ReactNode` | — | Shortcut text or key symbol |
+| `className` | `string` | — | Additional CSS classes |

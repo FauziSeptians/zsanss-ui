@@ -1,0 +1,24 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Alert
+
+Inline semantic feedback banner with `role="alert"`.
+
+<ComponentPreview preview={<LiveDemo name="Alert" />}>
+```tsx copy
+import { Alert } from "zsanss-ui";
+
+<Alert variant="destructive">
+  <Alert.Title>Error</Alert.Title>
+  <Alert.Description>Please check required fields.</Alert.Description>
+</Alert>
+```
+</ComponentPreview>
+
+## API Reference (`AlertProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning"` | `"default"` | Visual status tone |
+| `className` | `string` | — | Additional CSS classes |

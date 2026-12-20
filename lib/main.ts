@@ -52,6 +52,14 @@ export {
   type AccordionItemProps,
 } from "./components/Accordion";
 export { Calendar, type CalendarProps, type DateRange } from "./components/Calendar";
+export { Carousel, type CarouselProps } from "./components/Carousel";
+export { Collapsible, type CollapsibleProps } from "./components/Collapsible";
+export {
+  ContextMenu,
+  type ContextMenuItem,
+  type ContextMenuProps,
+} from "./components/ContextMenu";
+export { Popover, type PopoverProps } from "./components/Popover";
 export {
   Dialog,
   DialogRoot,
@@ -127,6 +135,9 @@ export {
 
 // --- Molecules (Composed from Native Atoms) ---
 export * from "./molecules";
+
+// --- Organisms / Page Templates (Composed from Atoms & Molecules) ---
+export * from "./templates";
 
 // --- Extended UI Components (v2.0 Native, Zero UI Dependencies) ---
 export {

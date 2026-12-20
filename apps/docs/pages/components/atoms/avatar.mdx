@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Avatar
+
+Circular user avatar with automatic image error fallback.
+
+<ComponentPreview preview={<LiveDemo name="Avatar" />}>
+```tsx copy
+import { Avatar } from "zsanss-ui";
+
+<Avatar src="/user.jpg" alt="Fauzi" fallback="FS" size="md" />
+```
+</ComponentPreview>
+
+## API Reference (`AvatarProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `src` | `string` | — | Avatar image URL |
+| `alt` | `string` | `""` | Accessible alt text |
+| `fallback` | `ReactNode` | — | Initials or node shown when image fails/is absent |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Avatar dimensions |

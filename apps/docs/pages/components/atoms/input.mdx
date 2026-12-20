@@ -1,0 +1,22 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Input
+
+Native text input with focus-visible ring and invalid state.
+
+<ComponentPreview preview={<LiveDemo name="Input" />}>
+```tsx copy
+import { Input } from "zsanss-ui";
+
+<Input type="email" placeholder="name@company.com" />
+```
+</ComponentPreview>
+
+## API Reference (`InputProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `invalid` | `boolean` | `false` | Applies destructive styling & sets `aria-invalid` |
+| `type` | `string` | `"text"` | HTML input type |
+| `disabled` | `boolean` | `false` | Disables the input |

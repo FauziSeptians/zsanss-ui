@@ -1,0 +1,31 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# ConfirmDialog
+
+Ready-to-use confirmation modal built on `Dialog`.
+
+<ComponentPreview preview={<LiveDemo name="ConfirmDialog" />}>
+```tsx copy
+import { ConfirmDialog } from "zsanss-ui";
+
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Delete item?"
+  destructive
+  onConfirm={handleDelete}
+/>
+```
+</ComponentPreview>
+
+## API Reference (`ConfirmDialogProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | — | Controlled open state |
+| `onOpenChange` | `(open: boolean) => void` | — | Open state callback |
+| `title` | `ReactNode` | — | Dialog heading |
+| `destructive` | `boolean` | `false` | Styles confirm button as destructive |
+| `loading` | `boolean` | `false` | Shows spinner on confirm button |
+| `onConfirm` | `() => void` | — | Fired when confirmed |

@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Carousel
+
+Lightweight native CSS scroll-snap Carousel reusing `Button` controls.
+
+<ComponentPreview preview={<LiveDemo name="Carousel" />}>
+```tsx copy
+import { Carousel } from "zsanss-ui";
+
+<Carousel items={[<div>Slide 1</div>, <div>Slide 2</div>]} />
+```
+</ComponentPreview>
+
+## API Reference (`CarouselProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `items` | `ReactNode[]` | — | Array of slides |
+| `showControls` | `boolean` | `true` | Displays prev/next navigation buttons |

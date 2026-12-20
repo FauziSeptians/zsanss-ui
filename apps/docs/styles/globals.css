@@ -1,0 +1,7 @@
+@import "tailwindcss" important;
+@import "../../../lib/styles/tokens.css";
+@import "../../../lib/styles/animations.css";
+
+@source "../../../lib";
+@source "../components";
+@source "../pages";

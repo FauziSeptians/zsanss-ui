@@ -1,0 +1,24 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Calendar
+
+Native single and date-range calendar picker.
+
+<ComponentPreview preview={<LiveDemo name="Calendar" />}>
+```tsx copy
+import { Calendar } from "zsanss-ui";
+
+<Calendar mode="range" onRangeChange={(r) => console.log(r)} />
+```
+</ComponentPreview>
+
+## API Reference (`CalendarProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `mode` | `"single" \| "range"` | `"single"` | Selection mode |
+| `value` | `string \| null` | — | Controlled ISO date (`YYYY-MM-DD`) in single mode |
+| `onChange` | `(date: string) => void` | — | Fired in single mode |
+| `rangeValue` | `DateRange` | — | Controlled `{ start, end }` range |
+| `onRangeChange` | `(range: DateRange) => void` | — | Fired in range mode |

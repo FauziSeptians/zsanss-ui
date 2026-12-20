@@ -1,0 +1,29 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Tabs
+
+Accessible tabs supporting `default` and `underline` variants.
+
+<ComponentPreview preview={<LiveDemo name="Tabs" />}>
+```tsx copy
+import { Tabs } from "zsanss-ui";
+
+<Tabs defaultValue="a" variant="underline">
+  <Tabs.List>
+    <Tabs.Trigger value="a">Overview</Tabs.Trigger>
+    <Tabs.Trigger value="b">Props</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="a">Overview panel</Tabs.Content>
+</Tabs>
+```
+</ComponentPreview>
+
+## API Reference (`TabsProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "underline"` | `"default"` | Tab trigger style preset |
+| `value` | `string` | — | Controlled active tab |
+| `defaultValue` | `string` | `""` | Initial uncontrolled tab |
+| `onValueChange` | `(value: string) => void` | — | Fired when active tab changes |

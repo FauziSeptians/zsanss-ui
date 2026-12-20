@@ -1,0 +1,22 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# CountdownTimer
+
+`MM:SS` countdown timer for OTP resend or payment windows.
+
+<ComponentPreview preview={<LiveDemo name="CountdownTimer" />}>
+```tsx copy
+import { CountdownTimer } from "zsanss-ui";
+
+<CountdownTimer seconds={59} onComplete={() => {}} />
+```
+</ComponentPreview>
+
+## API Reference (`CountdownTimerProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `seconds` | `number` | — | Initial duration in seconds |
+| `paused` | `boolean` | `false` | Pauses countdown |
+| `onComplete` | `() => void` | — | Fired when timer hits `00:00` |

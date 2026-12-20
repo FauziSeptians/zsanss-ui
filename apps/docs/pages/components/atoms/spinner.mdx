@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Spinner
+
+Inline SVG loading spinner.
+
+<ComponentPreview preview={<LiveDemo name="Spinner" />}>
+```tsx copy
+import { Spinner } from "zsanss-ui";
+
+<Spinner size="md" />
+```
+</ComponentPreview>
+
+## API Reference (`SpinnerProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | Spinner dimensions |
+| `label` | `string` | `"Loading..."` | Accessible `aria-label` |

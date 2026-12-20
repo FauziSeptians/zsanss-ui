@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Progress
+
+Accessible linear progress bar (`role="progressbar"`).
+
+<ComponentPreview preview={<LiveDemo name="Progress" />}>
+```tsx copy
+import { Progress } from "zsanss-ui";
+
+<Progress value={65} max={100} />
+```
+</ComponentPreview>
+
+## API Reference (`ProgressProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `number` | — | Current progress value |
+| `max` | `number` | `100` | Maximum progress value |

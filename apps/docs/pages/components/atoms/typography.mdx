@@ -1,0 +1,24 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Typography
+
+Semantic `Title` (`h1`–`h6`) and `Text` components.
+
+<ComponentPreview preview={<LiveDemo name="Typography" />}>
+```tsx copy
+import { Typography } from "zsanss-ui";
+
+<Typography.Title level={3}>Heading</Typography.Title>
+<Typography.Text variant="muted">Description</Typography.Text>
+```
+</ComponentPreview>
+
+## API Reference (`TitleProps / TextProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `level (Title)` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Heading semantic level |
+| `variant (Text)` | `"default" \| "muted" \| "destructive" \| "success" \| "warning"` | `"default"` | Text color tone |
+| `size (Text)` | `"xs" \| "sm" \| "base" \| "lg"` | `"sm"` | Font size preset |
+| `as (Text)` | `"p" \| "span" \| "div" \| "small"` | `"p"` | Rendered HTML tag |

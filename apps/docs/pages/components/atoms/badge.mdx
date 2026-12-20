@@ -1,0 +1,20 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Badge
+
+Compact status pill for tags, labels, and counts.
+
+<ComponentPreview preview={<LiveDemo name="Badge" />}>
+```tsx copy
+import { Badge } from "zsanss-ui";
+
+<Badge variant="success">Paid</Badge>
+```
+</ComponentPreview>
+
+## API Reference (`BadgeProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning"` | `"default"` | Semantic badge color |

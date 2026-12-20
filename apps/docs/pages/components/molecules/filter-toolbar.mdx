@@ -1,0 +1,24 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# FilterToolbar
+
+Responsive CRUD header toolbar with `left` and `right` slots.
+
+<ComponentPreview preview={<LiveDemo name="FilterToolbar" />}>
+```tsx copy
+import { FilterToolbar } from "zsanss-ui";
+
+<FilterToolbar
+  left={<SearchBar value={q} onChange={setQ} />}
+  right={<Button>+ New</Button>}
+/>
+```
+</ComponentPreview>
+
+## API Reference (`FilterToolbarProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `left` | `ReactNode` | — | Search/filter controls slot |
+| `right` | `ReactNode` | — | Primary CTA buttons slot |

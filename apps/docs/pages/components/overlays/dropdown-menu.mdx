@@ -1,0 +1,31 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# DropdownMenu
+
+Searchable dropdown menu with infinite scroll and custom thin scrollbar.
+
+<ComponentPreview preview={<LiveDemo name="DropdownMenu" />}>
+```tsx copy
+import { DropdownMenu } from "zsanss-ui";
+
+<DropdownMenu
+  trigger="Clients"
+  searchable
+  hasMore
+  onLoadMore={fetchNext}
+  items={items}
+/>
+```
+</ComponentPreview>
+
+## API Reference (`DropdownMenuProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `trigger` | `ReactNode` | — | Trigger label or node |
+| `items` | `DropdownMenuItem[]` | — | Menu entries (`value`, `label`, `meta?`, `destructive?`) |
+| `searchable` | `boolean` | `false` | Enables inline search input |
+| `hasMore` | `boolean` | `false` | Whether more items can load |
+| `onLoadMore` | `() => void` | — | Fired on scroll near bottom |
+| `onSelect` | `(item: DropdownMenuItem) => void` | — | Fired when an item is clicked |

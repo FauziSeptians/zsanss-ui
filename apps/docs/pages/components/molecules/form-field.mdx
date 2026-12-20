@@ -1,0 +1,26 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# FormField
+
+`Label` + form control + helper text + accessible error message.
+
+<ComponentPreview preview={<LiveDemo name="FormField" />}>
+```tsx copy
+import { FormField } from "zsanss-ui";
+
+<FormField label="Email" htmlFor="email" required error={err}>
+  <Input id="email" invalid={Boolean(err)} />
+</FormField>
+```
+</ComponentPreview>
+
+## API Reference (`FormFieldProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `label` | `ReactNode` | — | Field label |
+| `htmlFor` | `string` | — | Matches child control ID |
+| `required` | `boolean` | `false` | Shows required `*` indicator |
+| `helperText` | `ReactNode` | — | Shown when `error` is empty |
+| `error` | `ReactNode` | — | Validation error (`role="alert"`) |

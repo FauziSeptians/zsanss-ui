@@ -1,0 +1,27 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Accordion
+
+Smoothly animated collapsible sections with `+/-` indicator and active header color.
+
+<ComponentPreview preview={<LiveDemo name="Accordion" />}>
+```tsx copy
+import { Accordion } from "zsanss-ui";
+
+<Accordion defaultValue={["q1"]}>
+  <Accordion.Item value="q1" title="Zero runtime dependencies?">
+    Yes, 100% native React & CSS.
+  </Accordion.Item>
+</Accordion>
+```
+</ComponentPreview>
+
+## API Reference (`AccordionProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `multiple` | `boolean` | `false` | Allow multiple open panels at once |
+| `value` | `string[]` | — | Controlled open item keys |
+| `defaultValue` | `string[]` | `[]` | Initial uncontrolled open keys |
+| `onValueChange` | `(value: string[]) => void` | — | Fired when open items change |

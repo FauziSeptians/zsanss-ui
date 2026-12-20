@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Pagination
+
+Accessible page navigation control.
+
+<ComponentPreview preview={<LiveDemo name="Pagination" />}>
+```tsx copy
+import { Pagination } from "zsanss-ui";
+
+<Pagination currentPage={1} totalPages={5} onPageChange={setPage} />
+```
+</ComponentPreview>
+
+## API Reference (`PaginationProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `currentPage` | `number` | — | Active 1-based page |
+| `totalPages` | `number` | — | Total number of pages |
+| `onPageChange` | `(page: number) => void` | — | Fired when page changes |
+| `siblingCount` | `number` | `1` | Pages shown on each side of current |

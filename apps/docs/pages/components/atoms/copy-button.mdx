@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# CopyButton
+
+One-click clipboard copy button with instant confirmation state.
+
+<ComponentPreview preview={<LiveDemo name="CopyButton" />}>
+```tsx copy
+import { CopyButton } from "zsanss-ui";
+
+<CopyButton value="https://zsanss-ui.vercel.app" />
+```
+</ComponentPreview>
+
+## API Reference (`CopyButtonProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | — | String copied to clipboard on click |
+| `label` | `string` | `"Copy"` | Default button label |
+| `copiedLabel` | `string` | `"Copied"` | Temporary confirmation label |
+| `onCopied` | `(value: string) => void` | — | Callback fired after copying |

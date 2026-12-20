@@ -1,0 +1,28 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Drawer
+
+Multi-directional slide-over panel (`top`, `bottom`, `left`, `right`).
+
+<ComponentPreview preview={<LiveDemo name="Drawer" />}>
+```tsx copy
+import { Drawer } from "zsanss-ui";
+
+<Drawer direction="right">
+  <Drawer.Trigger asChild><Button>Open</Button></Drawer.Trigger>
+  <Drawer.Content>
+    <Drawer.Header><Drawer.Title>Filters</Drawer.Title></Drawer.Header>
+  </Drawer.Content>
+</Drawer>
+```
+</ComponentPreview>
+
+## API Reference (`DrawerProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `direction` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Slide-in viewport edge |
+| `open` | `boolean` | — | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Initial uncontrolled state |
+| `onOpenChange` | `(open: boolean) => void` | — | Open state callback |

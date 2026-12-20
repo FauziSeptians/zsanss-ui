@@ -1,0 +1,28 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Card
+
+Compound card container with `Header`, `Title`, `Description`, `Content`, and `Footer`.
+
+<ComponentPreview preview={<LiveDemo name="Card" />}>
+```tsx copy
+import { Card } from "zsanss-ui";
+
+<Card>
+  <Card.Header>
+    <Card.Title>Starter</Card.Title>
+    <Card.Description>Landing page package</Card.Description>
+  </Card.Header>
+  <Card.Content>Rp 5.000.000</Card.Content>
+  <Card.Footer><Button>Choose</Button></Card.Footer>
+</Card>
+```
+</ComponentPreview>
+
+## API Reference (`HTMLAttributes<HTMLDivElement>`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `className` | `string` | — | Additional CSS classes |
+| `children` | `ReactNode` | — | Card slots (`Card.Header`, `Card.Title`, `Card.Description`, `Card.Content`, `Card.Footer`) |

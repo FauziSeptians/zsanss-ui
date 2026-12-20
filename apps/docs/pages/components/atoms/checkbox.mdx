@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Checkbox
+
+Accessible native checkbox with inline SVG checkmark.
+
+<ComponentPreview preview={<LiveDemo name="Checkbox" />}>
+```tsx copy
+import { Checkbox } from "zsanss-ui";
+
+<Checkbox label="Accept terms" defaultChecked />
+```
+</ComponentPreview>
+
+## API Reference (`CheckboxProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `label` | `ReactNode` | — | Inline label rendered beside the checkbox |
+| `checked` | `boolean` | — | Controlled checked state |
+| `defaultChecked` | `boolean` | — | Initial uncontrolled state |
+| `disabled` | `boolean` | `false` | Disables interaction |

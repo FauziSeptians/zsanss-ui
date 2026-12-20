@@ -1,0 +1,26 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# RadioGroup
+
+Accessible radio button group (`role="radiogroup"`).
+
+<ComponentPreview preview={<LiveDemo name="RadioGroup" />}>
+```tsx copy
+import { RadioGroup } from "zsanss-ui";
+
+<RadioGroup defaultValue="bank">
+  <RadioGroup.Item value="bank" label="Bank Transfer" />
+  <RadioGroup.Item value="qris" label="QRIS" />
+</RadioGroup>
+```
+</ComponentPreview>
+
+## API Reference (`RadioGroupProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | — | Controlled selected value |
+| `defaultValue` | `string` | `""` | Initial uncontrolled value |
+| `onValueChange` | `(value: string) => void` | — | Callback fired on selection change |
+| `disabled` | `boolean` | `false` | Disables all items in the group |

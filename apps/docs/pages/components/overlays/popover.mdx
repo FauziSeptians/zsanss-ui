@@ -1,0 +1,25 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Popover
+
+Floating popover panel using native click-outside and Escape handling.
+
+<ComponentPreview preview={<LiveDemo name="Popover" />}>
+```tsx copy
+import { Popover } from "zsanss-ui";
+
+<Popover trigger={<Button variant="outline">Filter</Button>}>
+  <Input placeholder="Min amount..." />
+</Popover>
+```
+</ComponentPreview>
+
+## API Reference (`PopoverProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `trigger` | `ReactNode` | — | Trigger node |
+| `align` | `"start" \| "end"` | `"start"` | Horizontal alignment relative to trigger |
+| `open` | `boolean` | — | Controlled open state |
+| `onOpenChange` | `(open: boolean) => void` | — | Fired when open state changes |

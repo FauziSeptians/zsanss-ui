@@ -1,0 +1,24 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# CurrencyInput
+
+Numeric input with automatic thousand-separator currency formatting.
+
+<ComponentPreview preview={<LiveDemo name="CurrencyInput" />}>
+```tsx copy
+import { CurrencyInput } from "zsanss-ui";
+
+<CurrencyInput value={1500000} onValueChange={setVal} />
+```
+</ComponentPreview>
+
+## API Reference (`CurrencyInputProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `number` | `0` | Unformatted numeric value |
+| `onValueChange` | `(value: number) => void` | — | Fired with parsed number |
+| `prefix` | `string` | `"Rp"` | Left currency prefix |
+| `locale` | `string` | `"id-ID"` | Locale for number formatting |
+| `invalid` | `boolean` | `false` | Invalid visual state |

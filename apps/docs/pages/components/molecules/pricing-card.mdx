@@ -1,0 +1,33 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# PricingCard
+
+Landing page pricing card with badge, checklist, and CTA.
+
+<ComponentPreview preview={<LiveDemo name="PricingCard" />}>
+```tsx copy
+import { PricingCard } from "zsanss-ui";
+
+<PricingCard
+  title="Pro"
+  price="Rp 15jt"
+  period="/project"
+  badge="Popular"
+  highlighted
+  features={["Full dashboard", "Dark mode"]}
+/>
+```
+</ComponentPreview>
+
+## API Reference (`PricingCardProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | — | Tier heading |
+| `price` | `string` | — | Formatted price string |
+| `period` | `string` | — | Billing period suffix |
+| `features` | `string[]` | — | Included feature list |
+| `badge` | `string` | — | Optional highlight badge |
+| `highlighted` | `boolean` | `false` | Emphasizes recommended tier |
+| `onSelectPlan` | `() => void` | — | CTA click handler |

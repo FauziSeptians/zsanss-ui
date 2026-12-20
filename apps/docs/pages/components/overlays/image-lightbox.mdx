@@ -1,0 +1,22 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# ImageLightbox
+
+Click-to-zoom fullscreen image preview modal.
+
+<ComponentPreview preview={<LiveDemo name="ImageLightbox" />}>
+```tsx copy
+import { ImageLightbox } from "zsanss-ui";
+
+<ImageLightbox src="/img.png" alt="Preview" caption="Invoice #204" />
+```
+</ComponentPreview>
+
+## API Reference (`ImageLightboxProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `src` | `string` | — | Image URL |
+| `alt` | `string` | — | Accessible image alt text |
+| `caption` | `ReactNode` | — | Optional fullscreen caption |

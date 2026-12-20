@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# UserProfile
+
+`Avatar` with smart initials paired with user name and subtitle.
+
+<ComponentPreview preview={<LiveDemo name="UserProfile" />}>
+```tsx copy
+import { UserProfile } from "zsanss-ui";
+
+<UserProfile name="Fauzi Septians" subtitle="Lead Frontend Architect" />
+```
+</ComponentPreview>
+
+## API Reference (`UserProfileProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `ReactNode` | — | Primary display name |
+| `subtitle` | `ReactNode` | — | Secondary role/email line |
+| `src` | `string` | — | Optional avatar image URL |
+| `size` | `"sm" \| "md" \| "lg"` | `"sm"` | Avatar size preset |

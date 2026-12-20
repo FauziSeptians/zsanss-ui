@@ -1,0 +1,31 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# DataTable
+
+Typed generic `DataTable` with built-in `Pagination` and loading overlay.
+
+<ComponentPreview preview={<LiveDemo name="DataTable" />}>
+```tsx copy
+import { DataTable } from "zsanss-ui";
+
+<DataTable
+  columns={cols}
+  data={rows}
+  currentPage={1}
+  totalPages={3}
+  onPageChange={setPage}
+/>
+```
+</ComponentPreview>
+
+## API Reference (`DataTableProps<TData>`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `columns` | `Column<TData>[]` | — | Typed column definitions (`key`, `header`, `accessorKey?`, `cell?`) |
+| `data` | `TData[]` | — | Array of row items |
+| `loading` | `boolean` | `false` | Shows spinner overlay |
+| `currentPage` | `number` | — | Current 1-based page |
+| `totalPages` | `number` | — | Total page count |
+| `onPageChange` | `(page: number) => void` | — | Fired when page changes |

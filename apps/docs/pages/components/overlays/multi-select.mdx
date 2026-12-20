@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# MultiSelect
+
+Multi-tag dropdown selector.
+
+<ComponentPreview preview={<LiveDemo name="MultiSelect" />}>
+```tsx copy
+import { MultiSelect } from "zsanss-ui";
+
+<MultiSelect options={opts} defaultValue={["react"]} />
+```
+</ComponentPreview>
+
+## API Reference (`MultiSelectProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `options` | `MultiSelectOption[]` | — | Available `{ value, label }` options |
+| `value` | `string[]` | — | Controlled selected values |
+| `defaultValue` | `string[]` | `[]` | Initial uncontrolled values |
+| `onValueChange` | `(values: string[]) => void` | — | Fired when selection changes |

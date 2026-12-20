@@ -1,0 +1,25 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# AuthLayout
+
+Centered authentication card template composed from `Card` and `Typography`.
+
+<ComponentPreview preview={<LiveDemo name="AuthLayout" />}>
+```tsx copy
+import { AuthLayout } from "zsanss-ui";
+
+<AuthLayout title="Sign In" description="Enter credentials">
+  <FormField label="Email"><Input /></FormField>
+  <Button className="w-full">Sign In</Button>
+</AuthLayout>
+```
+</ComponentPreview>
+
+## API Reference (`AuthLayoutProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | — | Auth card heading |
+| `description` | `ReactNode` | — | Subtitle below heading |
+| `footer` | `ReactNode` | — | Optional footer link/note |

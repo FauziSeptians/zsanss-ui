@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# SearchBar
+
+Minimalist pill search input with inline icon and shortcut badge.
+
+<ComponentPreview preview={<LiveDemo name="SearchBar" />}>
+```tsx copy
+import { SearchBar } from "zsanss-ui";
+
+<SearchBar value={q} onChange={setQ} shortcut="⌘K" placeholder="Search..." />
+```
+</ComponentPreview>
+
+## API Reference (`SearchBarProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | — | Controlled query string |
+| `onChange` | `(value: string) => void` | — | Query change callback |
+| `shortcut` | `string` | — | Optional shortcut badge (e.g. `"⌘K"`) |
+| `onClear` | `() => void` | — | Fired when clear button clicked |

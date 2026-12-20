@@ -1,0 +1,26 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# EmptyState
+
+Dashed empty state placeholder for tables and search results.
+
+<ComponentPreview preview={<LiveDemo name="EmptyState" />}>
+```tsx copy
+import { EmptyState } from "zsanss-ui";
+
+<EmptyState
+  title="No invoices yet"
+  description="Create your first invoice to start tracking."
+/>
+```
+</ComponentPreview>
+
+## API Reference (`EmptyStateProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | — | Primary heading |
+| `description` | `ReactNode` | — | Supporting helper text |
+| `icon` | `ReactNode` | `"∅"` | Centered icon or symbol |
+| `action` | `ReactNode` | — | Optional CTA button slot |

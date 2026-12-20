@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# ToggleGroup
+
+Segmented option toggle group.
+
+<ComponentPreview preview={<LiveDemo name="ToggleGroup" />}>
+```tsx copy
+import { ToggleGroup } from "zsanss-ui";
+
+<ToggleGroup defaultValue="pro" items={items} />
+```
+</ComponentPreview>
+
+## API Reference (`ToggleGroupProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `items` | `ToggleGroupItem[]` | — | List of `{ value, label }` |
+| `value` | `string` | — | Controlled active value |
+| `defaultValue` | `string` | `""` | Initial uncontrolled value |
+| `onValueChange` | `(value: string) => void` | — | Fired on change |

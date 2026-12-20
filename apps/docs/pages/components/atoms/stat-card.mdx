@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# StatCard
+
+Dashboard KPI metric card with trend delta.
+
+<ComponentPreview preview={<LiveDemo name="StatCard" />}>
+```tsx copy
+import { StatCard } from "zsanss-ui";
+
+<StatCard label="Revenue" value="Rp 42,5jt" delta="+18.4%" trend="up" />
+```
+</ComponentPreview>
+
+## API Reference (`StatCardProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `label` | `ReactNode` | — | Metric title |
+| `value` | `ReactNode` | — | Primary KPI value |
+| `delta` | `ReactNode` | — | Optional comparison/delta text |
+| `trend` | `"up" \| "down" \| "neutral"` | `"neutral"` | Semantic delta color |

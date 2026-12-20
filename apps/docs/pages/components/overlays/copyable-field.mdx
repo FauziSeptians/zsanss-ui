@@ -1,0 +1,22 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# CopyableField
+
+Read-only field paired with `CopyButton`.
+
+<ComponentPreview preview={<LiveDemo name="CopyableField" />}>
+```tsx copy
+import { CopyableField } from "zsanss-ui";
+
+<CopyableField value="8801234567890" />
+```
+</ComponentPreview>
+
+## API Reference (`CopyableFieldProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | — | Read-only text to display & copy |
+| `mono` | `boolean` | `true` | Uses monospace font |
+| `onCopied` | `(value: string) => void` | — | Fired after copy |

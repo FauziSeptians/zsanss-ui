@@ -1,0 +1,32 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Dialog
+
+Native Portal modal with focus trap, scroll lock, and Escape dismissal.
+
+<ComponentPreview preview={<LiveDemo name="Dialog" />}>
+```tsx copy
+import { Dialog } from "zsanss-ui";
+
+<Dialog>
+  <Dialog.Trigger asChild><Button>Open</Button></Dialog.Trigger>
+  <Dialog.Content size="md">
+    <Dialog.Header>
+      <Dialog.Title>Confirm</Dialog.Title>
+      <Dialog.Description>Proceed?</Dialog.Description>
+    </Dialog.Header>
+    <Dialog.Footer><Button>OK</Button></Dialog.Footer>
+  </Dialog.Content>
+</Dialog>
+```
+</ComponentPreview>
+
+## API Reference (`DialogProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | — | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Initial uncontrolled state |
+| `onOpenChange` | `(open: boolean) => void` | — | Open state callback |
+| `size (Content)` | `"sm" \| "md" \| "lg" \| "xl" \| "full"` | `"md"` | Max dialog width |

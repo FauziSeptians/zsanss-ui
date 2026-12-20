@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Select
+
+Keyboard-navigable searchable combobox.
+
+<ComponentPreview preview={<LiveDemo name="Select" />}>
+```tsx copy
+import { Select } from "zsanss-ui";
+
+<Select searchable options={opts} onValueChange={setVal} />
+```
+</ComponentPreview>
+
+## API Reference (`SelectProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `options` | `SelectOptionItem[]` | — | List of `{ value, label, disabled? }` |
+| `searchable` | `boolean` | `false` | Enables search filter input |
+| `value` | `string` | — | Controlled selected value |
+| `onValueChange` | `(value: string) => void` | — | Fired when option selected |

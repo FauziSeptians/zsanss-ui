@@ -1,0 +1,31 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# CrudPage
+
+Complete CRUD management page template composed from `Breadcrumb`, `FilterToolbar`, `SearchBar`, `DataTable`, and `ConfirmDialog`.
+
+<ComponentPreview preview={<LiveDemo name="CrudPage" />}>
+```tsx copy
+import { CrudPage } from "zsanss-ui";
+
+<CrudPage
+  title="Projects"
+  breadcrumbs={[{ label: "Dashboard" }, { label: "Projects" }]}
+  onSearchChange={setQ}
+  onCreate={() => {}}
+  columns={cols}
+  data={rows}
+/>
+```
+</ComponentPreview>
+
+## API Reference (`CrudPageProps<TData>`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | — | Page heading |
+| `breadcrumbs` | `BreadcrumbItem[]` | — | Optional breadcrumb trail |
+| `onSearchChange` | `(query: string) => void` | — | Enables `SearchBar` in toolbar |
+| `onCreate` | `() => void` | — | Enables primary create button |
+| `columns / data` | `Column<TData>[]` / `TData[]` | — | Passed to `DataTable` |

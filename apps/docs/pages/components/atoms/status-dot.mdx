@@ -1,0 +1,22 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# StatusDot
+
+Live status dot with optional pulse animation.
+
+<ComponentPreview preview={<LiveDemo name="StatusDot" />}>
+```tsx copy
+import { StatusDot } from "zsanss-ui";
+
+<StatusDot tone="online" pulse label="Online" />
+```
+</ComponentPreview>
+
+## API Reference (`StatusDotProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `tone` | `"online" \| "offline" \| "busy" \| "warning"` | `"online"` | Status dot color |
+| `pulse` | `boolean` | `false` | Enables live ping animation |
+| `label` | `ReactNode` | — | Optional label beside the dot |

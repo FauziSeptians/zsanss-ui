@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Textarea
+
+Native multi-line text input.
+
+<ComponentPreview preview={<LiveDemo name="Textarea" />}>
+```tsx copy
+import { Textarea } from "zsanss-ui";
+
+<Textarea placeholder="Notes..." rows={3} />
+```
+</ComponentPreview>
+
+## API Reference (`TextareaProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `invalid` | `boolean` | `false` | Applies destructive border & `aria-invalid` |
+| `rows` | `number` | — | Visible line count |

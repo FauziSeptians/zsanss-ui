@@ -1,0 +1,27 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# PricingSection
+
+Landing page Pricing + FAQ template composed from `Typography`, `PricingCard`, and `Accordion`.
+
+<ComponentPreview preview={<LiveDemo name="PricingSection" />}>
+```tsx copy
+import { PricingSection } from "zsanss-ui";
+
+<PricingSection
+  title="Freelance Packages"
+  plans={plans}
+  faqs={faqs}
+/>
+```
+</ComponentPreview>
+
+## API Reference (`PricingSectionProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | — | Section heading |
+| `description` | `ReactNode` | — | Section subtitle |
+| `plans` | `PricingCardProps[]` | — | Pricing tiers rendered via `PricingCard` |
+| `faqs` | `PricingFaqItem[]` | — | Optional FAQ rendered via `Accordion` |

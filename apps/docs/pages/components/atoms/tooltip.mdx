@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Tooltip
+
+CSS hover/focus tooltip with `role="tooltip"`.
+
+<ComponentPreview preview={<LiveDemo name="Tooltip" />}>
+```tsx copy
+import { Tooltip } from "zsanss-ui";
+
+<Tooltip content="Copy link">
+  <Button variant="outline">Hover</Button>
+</Tooltip>
+```
+</ComponentPreview>
+
+## API Reference (`TooltipProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `content` | `ReactNode` | — | Tooltip text or node |
+| `side` | `"top" \| "bottom"` | `"top"` | Tooltip placement |

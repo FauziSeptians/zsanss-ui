@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Separator
+
+Hairline horizontal or vertical divider.
+
+<ComponentPreview preview={<LiveDemo name="Separator" />}>
+```tsx copy
+import { Separator } from "zsanss-ui";
+
+<Separator orientation="horizontal" />
+```
+</ComponentPreview>
+
+## API Reference (`SeparatorProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Divider orientation |
+| `decorative` | `boolean` | `true` | Sets `role="none"` when decorative |

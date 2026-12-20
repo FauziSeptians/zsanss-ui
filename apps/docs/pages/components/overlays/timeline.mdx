@@ -1,0 +1,20 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Timeline
+
+Vertical activity or milestone timeline.
+
+<ComponentPreview preview={<LiveDemo name="Timeline" />}>
+```tsx copy
+import { Timeline } from "zsanss-ui";
+
+<Timeline items={[{ id: "1", title: "Deployed", time: "2m ago", tone: "success" }]} />
+```
+</ComponentPreview>
+
+## API Reference (`TimelineProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `items` | `TimelineItem[]` | — | Array of `{ id, title, description?, time?, tone? }` |

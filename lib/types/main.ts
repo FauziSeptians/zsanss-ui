@@ -18,6 +18,10 @@ export type { BadgeProps } from "../components/Badge";
 export type { BreadcrumbItem, BreadcrumbProps } from "../components/Breadcrumb";
 export type { ButtonProps } from "../components/Button";
 export type { CalendarProps, DateRange } from "../components/Calendar";
+export type { CarouselProps } from "../components/Carousel";
+export type { CollapsibleProps } from "../components/Collapsible";
+export type { ContextMenuItem, ContextMenuProps } from "../components/ContextMenu";
+export type { PopoverProps } from "../components/Popover";
 export type { CheckboxProps } from "../components/Checkbox";
 export type { CommandItem, CommandPaletteProps } from "../components/CommandPalette";
 export type { CopyButtonProps } from "../components/CopyButton";
@@ -76,3 +80,11 @@ export type {
   FilterToolbarProps,
   PricingCardProps,
 } from "../molecules";
+export type {
+  DashboardNavItem,
+  DashboardShellProps,
+  CrudPageProps,
+  AuthLayoutProps,
+  PricingFaqItem,
+  PricingSectionProps,
+} from "../templates";

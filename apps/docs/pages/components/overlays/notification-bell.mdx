@@ -1,0 +1,22 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# NotificationBell
+
+Bell trigger with unread count badge and popover list.
+
+<ComponentPreview preview={<LiveDemo name="NotificationBell" />}>
+```tsx copy
+import { NotificationBell } from "zsanss-ui";
+
+<NotificationBell items={items} onMarkAllRead={() => {}} />
+```
+</ComponentPreview>
+
+## API Reference (`NotificationBellProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `items` | `NotificationItem[]` | — | List of `{ id, title, time?, read? }` |
+| `onItemClick` | `(item: NotificationItem) => void` | — | Fired when item clicked |
+| `onMarkAllRead` | `() => void` | — | Shows & handles 'Mark all read' action |

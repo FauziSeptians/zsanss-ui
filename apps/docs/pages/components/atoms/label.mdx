@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Label
+
+Accessible form label with optional required asterisk.
+
+<ComponentPreview preview={<LiveDemo name="Label" />}>
+```tsx copy
+import { Label } from "zsanss-ui";
+
+<Label htmlFor="email" required>Email</Label>
+```
+</ComponentPreview>
+
+## API Reference (`LabelProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `htmlFor` | `string` | — | Associates label with a form control ID |
+| `required` | `boolean` | `false` | Displays a red `*` indicator |

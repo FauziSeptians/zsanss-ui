@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Tag
+
+Removable filter chip / category tag.
+
+<ComponentPreview preview={<LiveDemo name="Tag" />}>
+```tsx copy
+import { Tag } from "zsanss-ui";
+
+<Tag onRemove={() => {}}>React</Tag>
+```
+</ComponentPreview>
+
+## API Reference (`TagProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "primary" \| "outline"` | `"default"` | Visual tone preset |
+| `onRemove` | `() => void` | — | Renders a `×` button when provided |

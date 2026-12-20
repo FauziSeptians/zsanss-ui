@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Switch
+
+Accessible toggle switch (`role="switch"`).
+
+<ComponentPreview preview={<LiveDemo name="Switch" />}>
+```tsx copy
+import { Switch } from "zsanss-ui";
+
+<Switch defaultChecked aria-label="Notifications" />
+```
+</ComponentPreview>
+
+## API Reference (`SwitchProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `checked` | `boolean` | — | Controlled checked state |
+| `defaultChecked` | `boolean` | `false` | Initial uncontrolled state |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Fired when toggled |
+| `disabled` | `boolean` | `false` | Disables interaction |

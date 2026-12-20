@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# CommandPalette
+
+Quick `Ctrl+K` / `Cmd+K` command launcher.
+
+<ComponentPreview preview={<LiveDemo name="CommandPalette" />}>
+```tsx copy
+import { CommandPalette } from "zsanss-ui";
+
+<CommandPalette open={open} onOpenChange={setOpen} items={items} />
+```
+</ComponentPreview>
+
+## API Reference (`CommandPaletteProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | — | Controlled open state |
+| `onOpenChange` | `(open: boolean) => void` | — | Fired on open/close |
+| `items` | `CommandItem[]` | — | List of `{ id, label, group?, shortcut?, onSelect }` |
+| `enableShortcut` | `boolean` | `true` | Binds global `Ctrl+K` / `Cmd+K` |

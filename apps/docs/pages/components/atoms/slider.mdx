@@ -1,0 +1,25 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Slider
+
+Native range slider input.
+
+<ComponentPreview preview={<LiveDemo name="Slider" />}>
+```tsx copy
+import { Slider } from "zsanss-ui";
+
+<Slider min={0} max={100} defaultValue={60} />
+```
+</ComponentPreview>
+
+## API Reference (`SliderProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `number` | — | Controlled numeric value |
+| `defaultValue` | `number` | `50` | Initial uncontrolled value |
+| `min` | `number` | `0` | Minimum value |
+| `max` | `number` | `100` | Maximum value |
+| `step` | `number` | `1` | Step increment |
+| `onValueChange` | `(value: number) => void` | — | Fired with updated value |

@@ -1,0 +1,21 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Breadcrumb
+
+Hierarchical page breadcrumb navigation.
+
+<ComponentPreview preview={<LiveDemo name="Breadcrumb" />}>
+```tsx copy
+import { Breadcrumb } from "zsanss-ui";
+
+<Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Docs" }]} />
+```
+</ComponentPreview>
+
+## API Reference (`BreadcrumbProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `items` | `BreadcrumbItem[]` | — | Array of `{ label, href? }` |
+| `separator` | `ReactNode` | `"/"` | Custom separator between items |

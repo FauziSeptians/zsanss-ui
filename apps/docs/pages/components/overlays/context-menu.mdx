@@ -1,0 +1,23 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# ContextMenu
+
+Native right-click context menu rendered in a Portal.
+
+<ComponentPreview preview={<LiveDemo name="ContextMenu" />}>
+```tsx copy
+import { ContextMenu } from "zsanss-ui";
+
+<ContextMenu items={[{ id: "edit", label: "Edit", onSelect: () => {} }]}>
+  <div>Right-click here</div>
+</ContextMenu>
+```
+</ComponentPreview>
+
+## API Reference (`ContextMenuProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `items` | `ContextMenuItem[]` | — | Menu entries (`id`, `label`, `destructive?`, `onSelect`) |
+| `children` | `ReactNode` | — | Target area listening to `onContextMenu` |

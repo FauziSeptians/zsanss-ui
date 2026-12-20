@@ -1,0 +1,24 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Rating
+
+Interactive 1-5 star rating control.
+
+<ComponentPreview preview={<LiveDemo name="Rating" />}>
+```tsx copy
+import { Rating } from "zsanss-ui";
+
+<Rating defaultValue={4} onValueChange={(v) => console.log(v)} />
+```
+</ComponentPreview>
+
+## API Reference (`RatingProps`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `number` | — | Controlled star rating |
+| `defaultValue` | `number` | `0` | Initial uncontrolled rating |
+| `max` | `number` | `5` | Total number of stars |
+| `readOnly` | `boolean` | `false` | Disables interaction |
+| `onValueChange` | `(value: number) => void` | — | Fired when a star is clicked |

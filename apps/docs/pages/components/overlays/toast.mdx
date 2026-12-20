@@ -1,0 +1,28 @@
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import { LiveDemo } from "../../../components/demos/ComponentRegistry";
+
+# Toast
+
+Ultra-simple modern pill toast notifications via `ToastProvider` & `useToast`.
+
+<ComponentPreview preview={<LiveDemo name="Toast" />}>
+```tsx copy
+import { Toast } from "zsanss-ui";
+
+<ToastProvider>
+  <App />
+</ToastProvider>
+
+// Inside a child component:
+const { toast } = useToast();
+toast("Saved!", "success");
+```
+</ComponentPreview>
+
+## API Reference (`ToastItem`)
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `message` | `string` | — | Notification text |
+| `variant` | `"success" \| "error" \| "warning" \| "info"` | `"info"` | Visual icon tone |
+| `duration` | `number` | `3200` | Auto-dismiss time in ms |

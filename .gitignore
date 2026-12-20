@@ -12,6 +12,7 @@ dist
 dist-ssr
 docs-dist
 .next
+out/
 *.local
 
 # Editor directories and files

@@ -1,6 +1,6 @@
 {
   "name": "zsanss-ui",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Zero-dependency, accessible, shadcn-inspired React UI component library built with native HTML, CSS, ARIA, and Tailwind CSS v4.",
   "author": {
     "name": "Fauzi Septians",

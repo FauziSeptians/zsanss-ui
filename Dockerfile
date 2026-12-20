@@ -1,12 +1,19 @@
-# Stage 1: Build environment
+# Stage 1: Build Nextra static documentation site
 FROM node:20-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+COPY lib ./lib
+COPY apps/docs/package*.json ./apps/docs/
 
-COPY . .
-RUN npm run build:docs
+WORKDIR /app/apps/docs
+RUN npm ci
+
+WORKDIR /app
+COPY apps/docs ./apps/docs
+
+WORKDIR /app/apps/docs
+RUN npm run build
 
 # Stage 2: Production environment dengan Nginx
 FROM nginx:alpine
@@ -14,7 +21,7 @@ WORKDIR /usr/share/nginx/html
 
 RUN rm -rf ./*
 
-COPY --from=build /app/docs-dist .
+COPY --from=build /app/apps/docs/out .
 
 # Copy config Nginx custom (listen di port 8080)
 COPY storybook-nginx-default.conf /etc/nginx/conf.d/default.conf

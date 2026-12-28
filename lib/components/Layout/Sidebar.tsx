@@ -1,13 +1,38 @@
 import Typography from "@/components/Typography";
 import classNames from "@/utils/classNames";
 import { LayoutTypes, ObjectSidebar } from "@/types/main";
-import {
-   ChevronDown,
-   ChevronLeft,
-   ChevronRight,
-   ChevronUp,
-} from "lucide-react";
 import { useMemo, useState } from "react";
+
+function ChevronIcon({
+   direction,
+   className,
+}: {
+   direction: "up" | "down" | "left" | "right";
+   className?: string;
+}) {
+   const paths: Record<"up" | "down" | "left" | "right", string> = {
+      up: "m18 15-6-6-6 6",
+      down: "m6 9 6 6 6-6",
+      left: "m15 18-6-6 6-6",
+      right: "m9 18 6-6-6-6",
+   };
+   return (
+      <svg
+         width="20"
+         height="20"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         strokeWidth={2}
+         strokeLinecap="round"
+         strokeLinejoin="round"
+         className={className}
+         aria-hidden="true"
+      >
+         <path d={paths[direction]} />
+      </svg>
+   );
+}
 
 let COLOR = {
    MENU_HIGHLIGHT_COLOR: "",
@@ -71,9 +96,9 @@ function MenuComponent(
             </div>
             {subMenu && isSidebarOpen ? (
                isMenuOpen ? (
-                  <ChevronUp className="cursor-pointer" />
+                  <ChevronIcon direction="up" className="cursor-pointer" />
                ) : (
-                  <ChevronDown className="cursor-pointer" />
+                  <ChevronIcon direction="down" className="cursor-pointer" />
                )
             ) : null}
          </div>
@@ -111,7 +136,9 @@ function SubMenuComponent(
                )}
                <Typography.Text>{item?.menu}</Typography.Text>
             </div>
-            {item?.subMenu ? <ChevronDown className="cursor-pointer" /> : null}
+            {item?.subMenu ? (
+               <ChevronIcon direction="down" className="cursor-pointer" />
+            ) : null}
          </div>
          {item?.subMenu ? (
             <div className="px-4 py-2">{item?.children}</div>
@@ -233,7 +260,11 @@ export default function Sidebar(props: LayoutTypes) {
                className="z-50 absolute !bg-surface p-2 rounded-full top-[50%] -right-5 cursor-pointer animate-pulse group-hover:flex hidden"
                onClick={() => setIsSidebarOpen((prev) => !prev)}
             >
-               {isSidebarOpen ? <ChevronLeft /> : <ChevronRight />}
+               {isSidebarOpen ? (
+                  <ChevronIcon direction="left" />
+               ) : (
+                  <ChevronIcon direction="right" />
+               )}
             </button>
             <div id="top-sidebar" className="flex flex-col gap-10">
                <div

@@ -1,5 +1,3 @@
-import { LucideProps } from "lucide-react";
-
 export type LayoutTypes = {
       children: React.ReactNode;
       menus: Array<ObjectSidebar>;
@@ -13,7 +11,7 @@ export type LayoutTypes = {
 }
 
 export type ObjectSidebar = {
-      icon?: React.ForwardRefExoticComponent<Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>>;
+      icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
       key: string;
       menu: string;
       url: string;

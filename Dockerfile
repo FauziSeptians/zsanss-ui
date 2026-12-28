@@ -15,8 +15,8 @@ COPY apps/docs ./apps/docs
 WORKDIR /app/apps/docs
 RUN npm run build
 
-# Stage 2: Production environment dengan Nginx
-FROM nginx:alpine
+# Stage 2: Production environment dengan Nginx (unprivileged, UID 101, port 8080)
+FROM nginxinc/nginx-unprivileged:alpine
 WORKDIR /usr/share/nginx/html
 
 RUN rm -rf ./*

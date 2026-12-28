@@ -70,6 +70,6 @@ jobs:
             sed -i "s|DOCKER_USERNAME|${{ secrets.DOCKER_USERNAME }}|g" ~/deployments/zsanss-ui-docs/k8s/deployment.yml
 
             kubectl apply -f ~/deployments/zsanss-ui-docs/k8s/deployment.yml
-            kubectl rollout restart deployment/zsanss-ui-docs -n zsanss-ui
-            kubectl rollout status deployment/zsanss-ui-docs -n zsanss-ui --timeout=180s
+            kubectl rollout restart deployment/zsanss-ui-docs -n zisanss-lib
+            kubectl rollout status deployment/zsanss-ui-docs -n zisanss-lib --timeout=180s
           EOF

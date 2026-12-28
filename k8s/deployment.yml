@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: zsanss-ui
+  name: zisanss-lib
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: zsanss-ui-docs
-  namespace: zsanss-ui
+  namespace: zisanss-lib
   labels:
     app: zsanss-ui-docs
 spec:
@@ -68,7 +68,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: zsanss-ui-docs-service
-  namespace: zsanss-ui
+  namespace: zisanss-lib
   labels:
     app: zsanss-ui-docs
 spec:
